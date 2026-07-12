@@ -1,0 +1,52 @@
+Lê Viết Mạnh
+Java Full Stack Developer (Entry-Level)
+Tìm kiếm cơ hội thực tập Java Full Stack/Front-end để áp dụng kiến thức
+lập trình, phát triển sản phẩm có tính ứng dụng cao và tích lũy kinh nghiệm
+thực tế trong môi trường Agile.
+THÔNG TIN CÁ NHÂN HỌC VẤN
+ 07/02/2005
+Chuyên ngành: Công nghệ Thông tin
+✉ mqnyle@gmail.com GPA: 8.36/10
+ https://v1etmanh.id.vn/
+ 0823903459
+ Đồng Dương,Đà Nẵng
+KỸ NĂNG CHUYÊN MÔN THÀNH TỰU & HOẠT ĐỘNG
+Frontend / UI:
+• Giải Ba – Vòng loại Hackathon 2024 (Dự án phát triển
+HTML/CSS (60%), JavaScript (80%), ReactJS (80%),
+ứng dụng web quản lý sự kiện).
+JavaFX (60%)
+• Tham gia các cuộc thi: FPT F-Talent, InnoCodeCamp,
+Backend / Core: AI for SE – tập trung vào giải pháp AI và phát triển ứng
+Java Core (80%), Spring Boot (80%), Hibernate (100%), dụng Full Stack.
+RESTful API (80%)
+Cơ sở dữ liệu & Công cụ: DỰ ÁN NỔI BẬT
+MySQL/SQLite (80%), Firebase (70%), Git/GitHub
+(60%), Docker (40%)
+E-Learning Platform
+Nền tảng chia sẻ và bán tài liệu học ngôn ngữ, tích hợp
+KĨ NĂNG NGOẠI NGỮ cloud lưu trữ đa phương tiện.
+Công nghệ: Spring Boot, Redis, WebSocket, MySQL,
+Language Skills:Trình độ tiếng Anh trung bình khả năng
+React
+đọc hiểu tài liệu liên quan đến IT tốt.
+Deepfake Detector Extension
+Extension trình duyệt kiểm tra video deepfake bằng AI
+SỞ THÍCH CÁ NHÂN API, giúp xác minh tính xác thực nội dung.
+Công nghệ: JavaScript, Flask API, AI Detection
+• Chủ động khám phá và tìm hiểu các công nghệ mới
+• Ham học hỏi, sẵn sàng đón nhận khó khăn và thử thách
+DailyMate Web App
+trong môi trường làm việc thực tế.
+Gợi ý thực đơn theo thời tiết và sức khỏe gia đình, tích
+• Luôn giữ tinh thần cầu tiến, coi mỗi dự án là cơ hội để
+hợp OpenWeather API.
+phát triển bản thân và đóng góp giá trị.
+Công nghệ: Spring Boot, React, OpenWeather API
+•Có khả năng thích ứng cao
+Xem thêm các dự án và demo tại:
+https://v1etmanh.id.vn/
+
+--- PAGE ---
+
+© topcv.vn
