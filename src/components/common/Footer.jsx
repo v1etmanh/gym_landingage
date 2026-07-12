@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Link as LinkIcon, Camera, Play, MapPin, Phone, Mail } from 'lucide-react';
+import { ExternalLink, MapPin, Phone, Mail } from 'lucide-react';
 import './Footer.css';
 
 const Footer = () => {
@@ -16,9 +16,12 @@ const Footer = () => {
             Kết nối cộng đồng thông qua sức khỏe và phong cách sống năng động.
           </p>
           <div className="social-links">
-            <a href="#" className="social-link"><LinkIcon size={20} /></a>
-            <a href="#" className="social-link"><Camera size={20} /></a>
-            <a href="#" className="social-link"><Play size={20} /></a>
+            <a href="https://www.facebook.com/viofitnessdanang/?locale=vi_VN" className="social-link" target="_blank" rel="noreferrer">
+              <ExternalLink size={16} /> Facebook
+            </a>
+            <a href="https://maps.app.goo.gl/bMJE82942XTw4XA26" className="social-link" target="_blank" rel="noreferrer">
+              <MapPin size={16} /> Google Maps
+            </a>
           </div>
         </div>
 
@@ -37,11 +40,11 @@ const Footer = () => {
           <ul>
             <li>
               <MapPin size={18} className="contact-icon" />
-              <span>Quận Hải Châu, TP. Đà Nẵng</span>
+              <span>15 Trần Phú - 02 Nguyễn Du, Hải Châu, Đà Nẵng</span>
             </li>
             <li>
               <Phone size={18} className="contact-icon" />
-              <span>090 123 4567</span>
+              <a href="tel:0961119495">0961119495</a>
             </li>
             <li>
               <Mail size={18} className="contact-icon" />

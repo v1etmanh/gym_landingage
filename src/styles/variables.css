@@ -1,27 +1,37 @@
 :root {
-  /* ── Colors ── */
-  --color-primary: #E33B24;
-  --color-primary-hover: #f54d36;
-  --color-secondary: #D4B46A;
-  --color-bg-main: #1A1514;
-  --color-bg-dark: #0D0A09;
-  --color-bg-light: #231B19;
-  --color-bg-card: #1E1715;
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #9A9A9A;
-  --color-text-muted: #6B6B6B;
-  --color-border: rgba(212, 180, 106, 0.2);
-  --color-border-strong: rgba(212, 180, 106, 0.35);
+  /* ── Blueprint Colors ── */
+  --color-black: #100700;
+  --color-ivory: #FFFFFF;
+  --color-gold: #C5A251;
+  --color-onyx: #1B1109;
+  --color-hairline: #3A2E1E;
+  --color-ash: #948573;
+  --color-gold-wash: rgba(197, 162, 81, 0.10);
+
+  --color-primary: var(--color-gold);
+  --color-primary-hover: #d3b263;
+  --color-secondary: var(--color-gold);
+  --color-bg-main: var(--color-black);
+  --color-bg-dark: #0B0500;
+  --color-bg-light: var(--color-onyx);
+  --color-bg-card: var(--color-onyx);
+  --color-text-primary: var(--color-ivory);
+  --color-text-secondary: var(--color-ash);
+  --color-text-muted: #6f6253;
+  --color-border: var(--color-hairline);
+  --color-border-strong: rgba(197, 162, 81, 0.52);
 
   /* ── Gradients ── */
-  --gradient-bg: linear-gradient(135deg, #0D0A09 0%, #231B19 100%);
-  --gradient-text: linear-gradient(135deg, #D4B46A, #E33B24);
-  --gradient-card: linear-gradient(180deg, rgba(30, 23, 21, 0.9) 0%, rgba(13, 10, 9, 0.95) 100%);
-  --gradient-gold: linear-gradient(135deg, #D4B46A 0%, #A88C4A 100%);
+  --gradient-bg: linear-gradient(180deg, var(--color-black) 0%, var(--color-onyx) 100%);
+  --gradient-text: none;
+  --gradient-card: linear-gradient(180deg, rgba(27, 17, 9, 0.96) 0%, rgba(16, 7, 0, 0.98) 100%);
+  --gradient-gold: linear-gradient(135deg, var(--color-gold) 0%, #a9863f 100%);
 
   /* ── Typography ── */
-  --font-heading: 'Montserrat', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: 'SVN-Gilroy', 'Montserrat', sans-serif;
+  --font-heading: var(--font-display);
+  --font-body: 'SVN-Gilroy', 'Manrope', sans-serif;
+  --font-mono: 'Fragment Mono', 'IBM Plex Mono', monospace;
 
   /* ── Spacing ── */
   --spacing-xs: 0.5rem;
@@ -33,18 +43,18 @@
 
   /* ── Borders & Radius ── */
   --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 20px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
 
   /* ── Layout ── */
-  --max-width: 1200px;
+  --max-width: 1320px;
   --nav-height: 80px;
 
   /* ── Effects ── */
-  --shadow-glow: 0 0 25px rgba(227, 59, 36, 0.3);
-  --shadow-gold: 0 0 20px rgba(212, 180, 106, 0.15);
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
-  --glass-bg: rgba(30, 23, 21, 0.7);
-  --glass-border: 1px solid rgba(212, 180, 106, 0.12);
+  --shadow-glow: none;
+  --shadow-gold: none;
+  --shadow-card: none;
+  --glass-bg: rgba(27, 17, 9, 0.72);
+  --glass-border: 1px solid var(--color-hairline);
 }

@@ -46,12 +46,12 @@ const Navbar = () => {
             </Link>
           ))}
           <div className="mobile-cta">
-            <Link to="/contact" className="vio-btn vio-btn-primary">Đăng Ký Tập</Link>
+            <Link to="/contact" className="vio-btn vio-btn-primary">Đặt lịch tham quan</Link>
           </div>
         </div>
 
         <div className="desktop-cta">
-          <Link to="/contact" className="vio-btn vio-btn-primary">Đăng Ký Tập</Link>
+          <Link to="/contact" className="vio-btn vio-btn-primary">Đặt lịch tham quan</Link>
         </div>
 
         <button

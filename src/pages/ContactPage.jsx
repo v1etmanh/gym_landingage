@@ -33,7 +33,7 @@ const ContactPage = () => {
                 <MapPin size={24} className="info-icon" />
                 <div>
                   <h4>Địa Chỉ</h4>
-                  <p>Tầng 3, Tòa nhà ABC, 123 Lê Duẩn, Hải Châu, Đà Nẵng</p>
+                  <p>15 Trần Phú - 02 Nguyễn Du, Hải Châu, Đà Nẵng</p>
                 </div>
               </div>
 
@@ -41,7 +41,7 @@ const ContactPage = () => {
                 <Phone size={24} className="info-icon" />
                 <div>
                   <h4>Hotline</h4>
-                  <p>090 123 4567</p>
+                  <p><a href="tel:0961119495">0961119495</a></p>
                 </div>
               </div>
 
@@ -107,14 +107,22 @@ const ContactPage = () => {
       <section className="map-section">
         <div className="container">
           <h2 className="section-title text-center">Vị Trí Phòng Tập</h2>
-          <p className="section-subtitle text-center">Trung tâm Quận Hải Châu — TP. Đà Nẵng</p>
+          <p className="section-subtitle text-center">15 Trần Phú - 02 Nguyễn Du, Hải Châu, Đà Nẵng</p>
           <div className="map-embed">
-            <div className="map-placeholder">
-              <MapPin size={48} className="map-marker" />
-              <h3>Google Maps</h3>
-              <p>Tích hợp bản đồ tại đây</p>
-            </div>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.7362513029293!2d108.22060427604329!3d16.07917068460181!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421908d1e57315%3A0x11b76a5229896e5b!2sVIO%20FITNESS%20%26%20GYM%20DA%20NANG!5e0!3m2!1sen!2s!4v1783831729531!5m2!1sen!2s"
+              title="VIO FITNESS & GYM DA NANG Google Maps location"
+              width="600"
+              height="450"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           </div>
+          <a className="map-directions-link" href="https://maps.app.goo.gl/bMJE82942XTw4XA26" target="_blank" rel="noreferrer">
+            Mở chỉ đường Google Maps
+          </a>
         </div>
       </section>
     </div>
