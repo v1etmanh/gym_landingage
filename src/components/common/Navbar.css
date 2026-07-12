@@ -11,7 +11,7 @@
 }
 
 .navbar.scrolled {
-  background: rgba(13, 10, 9, 0.85);
+  background: rgba(16, 7, 0, 0.86);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--color-border);
@@ -36,11 +36,11 @@
 }
 
 .nav-link {
-  font-family: var(--font-heading);
+  font-family: var(--font-mono);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.12em;
   color: var(--color-text-secondary);
   transition: color 0.3s ease;
   position: relative;
@@ -58,7 +58,7 @@
   bottom: -2px;
   left: 0;
   width: 0;
-  height: 2px;
+  height: 1px;
   background: var(--color-secondary);
   transition: width 0.3s ease;
 }
@@ -66,6 +66,46 @@
 .nav-link:hover::after,
 .nav-link.nav-active::after {
   width: 100%;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  background: rgba(16, 7, 0, 0.48);
+}
+
+.language-toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  padding: 10px 11px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.language-toggle button.active {
+  background: var(--color-secondary);
+  color: var(--color-black);
+}
+
+.language-toggle button:not(.active):hover {
+  color: var(--color-secondary);
+}
+
+.mobile-language-toggle {
+  display: none;
 }
 
 .desktop-cta .vio-btn {
@@ -86,7 +126,9 @@
 
 @media (max-width: 768px) {
   .mobile-toggle { display: block; }
-  .desktop-cta { display: none; }
+  .desktop-cta,
+  .desktop-language-toggle { display: none; }
+  .navbar-actions { gap: 0; }
 
   .nav-links {
     position: fixed;
@@ -94,7 +136,7 @@
     left: -100%;
     width: 100%;
     height: calc(100vh - var(--nav-height));
-    background: var(--color-bg-dark);
+    background: var(--color-black);
     flex-direction: column;
     padding: var(--spacing-lg) var(--spacing-md);
     transition: left 0.3s ease;
@@ -102,5 +144,6 @@
 
   .nav-links.active { left: 0; }
   .nav-link { font-size: 1.1rem; }
+  .mobile-language-toggle { display: inline-flex; margin-top: var(--spacing-sm); }
   .mobile-cta { display: block; margin-top: var(--spacing-md); }
 }

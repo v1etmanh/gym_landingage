@@ -4,27 +4,24 @@
   justify-content: center;
   gap: var(--spacing-xs);
   padding: 12px 24px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-heading);
-  font-weight: 700;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.12em;
   cursor: pointer;
-  transition: all 0.3s ease;
-  border: none;
-  font-size: 0.9rem;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  border: 1px solid transparent;
+  font-size: 0.78rem;
 }
 
 .vio-btn-primary {
   background-color: var(--color-primary);
-  color: var(--color-text-primary);
-  box-shadow: 0 4px 15px rgba(227, 59, 36, 0.2);
+  color: var(--color-black);
 }
 
 .vio-btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-glow);
-  background-color: #f54d36;
+  background-color: var(--color-primary-hover);
 }
 
 .vio-btn-secondary {

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Manrope:wght@300;400;500;600&family=Montserrat:wght@500;600;700;800&display=swap');
 @import './variables.css';
 
 *, *::before, *::after {
@@ -24,10 +24,9 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  text-transform: uppercase;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.15;
-  letter-spacing: 0.5px;
+  letter-spacing: -0.02em;
 }
 
 a {
@@ -56,10 +55,7 @@ img {
 
 /* ── Utility ── */
 .text-gradient {
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--color-gold);
 }
 
 .text-center { text-align: center; }
@@ -69,7 +65,7 @@ img {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-sm);
 }
 
 /* ── Shared Section Title ── */
@@ -142,33 +138,30 @@ img {
   justify-content: center;
   gap: var(--spacing-xs);
   padding: 14px 28px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-heading);
-  font-weight: 700;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.12em;
   cursor: pointer;
-  transition: all 0.3s ease;
-  border: none;
-  font-size: 0.85rem;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  border: 1px solid transparent;
+  font-size: 0.78rem;
 }
 
 .vio-btn-primary {
   background: var(--color-primary);
-  color: var(--color-text-primary);
-  box-shadow: 0 4px 20px rgba(227, 59, 36, 0.25);
+  color: var(--color-black);
 }
 
 .vio-btn-primary:hover {
   background: var(--color-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-glow);
 }
 
 .vio-btn-secondary {
   background: transparent;
   color: var(--color-text-primary);
-  border: 1px solid var(--color-border-strong);
+  border-color: var(--color-border-strong);
 }
 
 .vio-btn-secondary:hover {
