@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { membershipPlans } from '../data/membershipPlans';
 import './HomePage.css';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -50,21 +51,17 @@ const gallery = [
   { src: '/landscape/Bản sao của KSP02459-HDR-Edit.jpg', alt: 'International fitness club equipment in Da Nang' },
 ];
 
-const memberships = [
-  { name: 'Active', price: '3.000.000', note: 'Solo access.' },
-  { name: 'Premium', price: '5.000.000', note: 'Guided progress.', featured: true },
-  { name: 'Private', price: '10.000.000', note: 'Focused coaching.' },
-];
+const withTag = (duration, tag) => {
+  const plan = membershipPlans.find((item) => item.duration === duration);
+  return plan ? { ...plan, tag } : null;
+};
 
-const dayPassCurrencies = [
-  { currency: 'VND', amount: '25.000 VND' },
-  { currency: 'USD', amount: '1 USD' },
-  { currency: 'KRW', amount: '1.000 KRW+' },
-  { currency: 'EUR', amount: '1 EUR' },
-  { currency: 'RUB', amount: '100 RUB' },
-];
-
-const paymentMethods = ['Tiền mặt', 'Thẻ tín dụng', 'Apple Pay', 'PayPal', 'Chuyển khoản ngân hàng'];
+const featuredMemberships = [
+  withTag('1 Day', 'Try it'),
+  withTag('1 Month', 'Starter'),
+  withTag('3 Months', 'Best value'),
+  withTag('12 Months', 'Top pick'),
+].filter(Boolean);
 
 const googleReviews = [
   {
@@ -344,47 +341,36 @@ const HomePage = () => {
         <div className="container">
           <div className="section-header-row" data-reveal>
             <span className="section-kicker">MEMBERSHIP</span>
-            <h2 className="section-title">Choose commitment.</h2>
-            <p className="section-subtitle">One visit or full routine.</p>
+            <h2 className="section-title">Featured packages.</h2>
+            <p className="section-subtitle">A few picks. Full list on Services.</p>
           </div>
 
-          <div className="day-pass-panel" data-reveal>
-            <div>
-              <span className="section-kicker">DROP-IN ACCESS</span>
-              <h3>1 buổi lẻ.</h3>
-              <p>Quick access for travelers. Simple payment at the desk.</p>
-            </div>
-            <div className="currency-grid" aria-label="Single visit price in multiple currencies">
-              {dayPassCurrencies.map((item) => (
-                <div className="currency-cell" key={item.currency}>
-                  <span>{item.currency}</span>
-                  <strong>{item.amount}</strong>
-                </div>
-              ))}
-            </div>
-            <div className="payment-note">
-              <span>Hỗ trợ nhiều phương thức thanh toán:</span>
-              <div>
-                {paymentMethods.map((method) => (
-                  <em key={method}>{method}</em>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="membership-grid">
-            {memberships.map((plan) => (
-              <Link to="/contact" className={`membership-card ${plan.featured ? 'featured' : ''}`} key={plan.name} data-reveal>
-                {plan.featured && <span className="membership-badge">Recommended</span>}
-                <h3>{plan.name}</h3>
-                <p>{plan.note}</p>
+          <div className="membership-board">
+            {featuredMemberships.map((plan) => (
+              <Link
+                to="/contact"
+                className={`membership-card ${plan.featured ? 'featured' : ''}`}
+                key={`${plan.category}-${plan.duration}`}
+                data-reveal
+              >
+                <span className="membership-kicker">{plan.category}</span>
+                <span className="membership-badge">{plan.tag}</span>
+                <h3>{plan.duration}</h3>
                 <div className="membership-price">
                   <span>{plan.price}</span>
-                  <small>VND / tháng</small>
+                  <small>{plan.currency}</small>
                 </div>
-                <span className="membership-action">Book a walkthrough <ArrowRight size={16} /></span>
+                <p>{plan.note}</p>
+                <span className="membership-action">Talk to us <ArrowRight size={16} /></span>
               </Link>
             ))}
+          </div>
+
+          <div className="membership-cta" data-reveal>
+            <p>Need the full list?</p>
+            <Link to="/services" className="vio-btn vio-btn-secondary">
+              View all packages <ArrowRight size={16} />
+            </Link>
           </div>
         </div>
       </section>

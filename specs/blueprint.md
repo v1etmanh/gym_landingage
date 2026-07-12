@@ -194,3 +194,42 @@ Next.js (App Router) + Tailwind (config map thẳng token ở mục 2) + Framer 
 ---
 
 **Tóm lại cho agent:** giữ kỷ luật với bảng token màu/type/spacing ở mục 2, chi tiêu sự sáng tạo vào Gold Thread, còn lại (copy, layout chi tiết từng section) tự do refine miễn không phá 8 điều cấm ở mục 8.
+
+
+
+MEMEBERSHIP VIO FITNESS - MEMBERSHIP PACKAGES
+DAY PASS
+
+• 1 Day - 200.000 VND
+
+SHORT TERM PASS
+
+• 3 Days - 500.000 VND
+
+WEEKLY PASS
+
+• 1 Week - 900.000 VND
+
+• 2 Weeks - 1.250.000 VND
+
+MEMBERSHIP PLANS
+
+• 1 Month - 1.650.000 VND
+
+• 2 Months - 2.900.000 VND
+
+• 3 Months - 3.900.000 VND
+
+• 4 Months - 4.800.000 VND
+
+• 5 Months - 5.700.000 VND
+
+• 6 Months - 6.600.000 VND
+
+LONG TERM MEMBERSHIP
+
+• 12 Months - 10.200.000 VND
+
+• Unlimited gym access
+
+• Air-conditioned luxury training space.
