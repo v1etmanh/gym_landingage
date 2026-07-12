@@ -1,0 +1,50 @@
+:root {
+  /* ── Colors ── */
+  --color-primary: #E33B24;
+  --color-primary-hover: #f54d36;
+  --color-secondary: #D4B46A;
+  --color-bg-main: #1A1514;
+  --color-bg-dark: #0D0A09;
+  --color-bg-light: #231B19;
+  --color-bg-card: #1E1715;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #9A9A9A;
+  --color-text-muted: #6B6B6B;
+  --color-border: rgba(212, 180, 106, 0.2);
+  --color-border-strong: rgba(212, 180, 106, 0.35);
+
+  /* ── Gradients ── */
+  --gradient-bg: linear-gradient(135deg, #0D0A09 0%, #231B19 100%);
+  --gradient-text: linear-gradient(135deg, #D4B46A, #E33B24);
+  --gradient-card: linear-gradient(180deg, rgba(30, 23, 21, 0.9) 0%, rgba(13, 10, 9, 0.95) 100%);
+  --gradient-gold: linear-gradient(135deg, #D4B46A 0%, #A88C4A 100%);
+
+  /* ── Typography ── */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* ── Spacing ── */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+  --spacing-2xl: 8rem;
+
+  /* ── Borders & Radius ── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+
+  /* ── Layout ── */
+  --max-width: 1200px;
+  --nav-height: 80px;
+
+  /* ── Effects ── */
+  --shadow-glow: 0 0 25px rgba(227, 59, 36, 0.3);
+  --shadow-gold: 0 0 20px rgba(212, 180, 106, 0.15);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --glass-bg: rgba(30, 23, 21, 0.7);
+  --glass-border: 1px solid rgba(212, 180, 106, 0.12);
+}
