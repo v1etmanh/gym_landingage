@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { useLanguage } from '../i18n/useLanguage';
 import './AboutPage.css';
 
 const Counter = ({ target, suffix = '' }) => {
@@ -35,6 +36,7 @@ const Counter = ({ target, suffix = '' }) => {
 };
 
 const AboutPage = () => {
+  const { t } = useLanguage();
   // Select 3 representative space review videos
   const spaceVideos = [
     '/space_review_video/SOURCE RAW VIDEO KHÔNG GIAN/Bản sao của C0997.MP4',
@@ -61,8 +63,8 @@ const AboutPage = () => {
           <div className="page-header-overlay"></div>
         </div>
         <div className="container page-header-content">
-          <h1>Về Chúng Tôi</h1>
-          <p>Câu chuyện VIO FITNESS — Tinh thần quốc tế tại Đà Nẵng</p>
+          <h1>{t.about.title}</h1>
+          <p>{t.about.subtitle}</p>
         </div>
       </section>
 
@@ -70,22 +72,10 @@ const AboutPage = () => {
       <section className="section story-section">
         <div className="container story-grid">
           <div className="story-text">
-            <h2 className="section-title">Không Chỉ Là Nơi Tập Luyện</h2>
-            <p>
-              VIO FITNESS là không gian tập luyện hiện đại mang tinh thần quốc tế
-              tại trung tâm Đà Nẵng, nơi người Việt và người nước ngoài cùng kết nối
-              thông qua sức khỏe và phong cách sống năng động.
-            </p>
-            <p>
-              Tại VIO, mỗi hội viên không chỉ tìm thấy một nơi để rèn luyện thể chất,
-              mà còn cảm nhận được sự đồng hành, gắn kết và thuộc về một cộng đồng
-              cùng hướng đến phiên bản khỏe mạnh hơn mỗi ngày.
-            </p>
-            <p>
-              Bộ nhận diện thương hiệu VIO FITNESS được phát triển theo phong cách
-              hiện đại, sang trọng và năng lượng, thể hiện tinh thần chuyển động
-              và không ngừng tiến về phía trước.
-            </p>
+            <h2 className="section-title">{t.about.storyTitle}</h2>
+            {t.about.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
           <div className="story-image">
             <img src="/landscape/Bản sao của KSP02464-HDR-Edit.jpg" alt="VIO Gym Interior" />
@@ -98,19 +88,19 @@ const AboutPage = () => {
         <div className="container stats-grid">
           <div className="stat-card">
             <Counter target={15} suffix="+" />
-            <span className="stat-label">Năm Kinh Nghiệm</span>
+              <span className="stat-label">{t.about.stats[0]}</span>
           </div>
           <div className="stat-card">
             <Counter target={1000} suffix="+" />
-            <span className="stat-label">Hội Viên Tích Cực</span>
+              <span className="stat-label">{t.about.stats[1]}</span>
           </div>
           <div className="stat-card">
             <Counter target={20} suffix="+" />
-            <span className="stat-label">Huấn Luyện Viên</span>
+              <span className="stat-label">{t.about.stats[2]}</span>
           </div>
           <div className="stat-card">
             <Counter target={50} suffix="+" />
-            <span className="stat-label">Lớp Tập Mỗi Tuần</span>
+              <span className="stat-label">{t.about.stats[3]}</span>
           </div>
         </div>
       </section>
@@ -118,8 +108,8 @@ const AboutPage = () => {
       {/* Video Tour Section */}
       <section className="section video-tour-section">
         <div className="container">
-          <h2 className="section-title text-center">Khám Phá Không Gian VIO</h2>
-          <p className="section-subtitle text-center">Video review phòng tập — cảm nhận không gian thực tế</p>
+          <h2 className="section-title text-center">{t.about.tourTitle}</h2>
+          <p className="section-subtitle text-center">{t.about.tourSubtitle}</p>
 
           <div className="video-tour-grid">
             {spaceVideos.map((src, index) => (
@@ -131,10 +121,10 @@ const AboutPage = () => {
                   className="tour-video"
                 >
                   <source src={src} type="video/mp4" />
-                  Trình duyệt không hỗ trợ video.
+                  {t.about.unsupportedVideo}
                 </video>
                 <div className="video-tour-label">
-                  Không gian VIO #{index + 1}
+                  {t.about.tourLabel} #{index + 1}
                 </div>
               </div>
             ))}
@@ -145,8 +135,8 @@ const AboutPage = () => {
       {/* Image Gallery */}
       <section className="section gallery-section">
         <div className="container">
-          <h2 className="section-title text-center">Hình Ảnh Không Gian</h2>
-          <p className="section-subtitle text-center">Cơ sở vật chất và trang thiết bị hiện đại</p>
+          <h2 className="section-title text-center">{t.about.galleryTitle}</h2>
+          <p className="section-subtitle text-center">{t.about.gallerySubtitle}</p>
 
           <div className="gallery-grid">
             {galleryImages.map((src, index) => (
@@ -161,10 +151,10 @@ const AboutPage = () => {
       {/* CTA */}
       <section className="cta-banner">
         <div className="container cta-container">
-          <h2>Trải Nghiệm Ngay Hôm Nay</h2>
-          <p>Đặt lịch tham quan phòng tập hoặc nhận buổi tập thử miễn phí.</p>
+          <h2>{t.about.ctaTitle}</h2>
+          <p>{t.about.ctaText}</p>
           <Link to="/contact" className="vio-btn vio-btn-primary">
-            <span>Liên Hệ Tư Vấn</span>
+            <span>{t.about.cta}</span>
             <ArrowRight size={18} />
           </Link>
         </div>

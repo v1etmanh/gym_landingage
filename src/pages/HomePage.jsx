@@ -1,11 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ExternalLink, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ExternalLink, MapPin, Phone, Dumbbell, Activity, Heart, Flame, Shield, Timer, Award, CheckCircle, Zap, Target } from 'lucide-react';
+import LogoLoop from '../components/LogoLoop';
 import { motion, useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { membershipPlans } from '../data/membershipPlans';
+import { getMembershipPlans } from '../data/membershipPlans';
+import { useLanguage } from '../i18n/useLanguage';
 import './HomePage.css';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -15,33 +17,24 @@ const heroImage = '/landscape/Bản sao của KSP02574-Edit.jpg';
 const featureImage = '/landscape/Bản sao của KSP02624-HDR-Edit.jpg';
 const googleMapEmbed = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.7362513029293!2d108.22060427604329!3d16.07917068460181!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421908d1e57315%3A0x11b76a5229896e5b!2sVIO%20FITNESS%20%26%20GYM%20DA%20NANG!5e0!3m2!1sen!2s!4v1783831729531!5m2!1sen!2s';
 
-const heroWords = ['Train', 'together.', 'Belong', 'together.'];
-
-const stats = [
-  { value: '15+', label: 'years' },
-  { value: '1K+', label: 'members' },
-  { value: '12+', label: 'nationalities' },
+const featureLogos = [
+  { node: <Dumbbell size={32} />, title: "Strength" },
+  { node: <Activity size={32} />, title: "Cardio" },
+  { node: <Heart size={32} />, title: "Health" },
+  { node: <Flame size={32} />, title: "Burn" },
+  { node: <Shield size={32} />, title: "Safety" },
+  { node: <Timer size={32} />, title: "Endurance" },
+  { node: <Award size={32} />, title: "Quality" },
+  { node: <CheckCircle size={32} />, title: "Results" },
+  { node: <Zap size={32} />, title: "Energy" },
+  { node: <Target size={32} />, title: "Focus" },
 ];
 
-const programs = [
-  {
-    title: 'Personal Training',
-    label: 'PROGRAM 01',
-    image: '/landscape/Bản sao của KSP02434-HDR-Edit.jpg',
-    text: 'Posture. Strength. Progress.',
-  },
-  {
-    title: 'Strength Floor',
-    label: 'PROGRAM 02',
-    image: '/landscape/Bản sao của KSP02459-HDR-Edit.jpg',
-    text: 'Focused lifting. No noise.',
-  },
-  {
-    title: 'Group Conditioning',
-    label: 'PROGRAM 03',
-    image: '/landscape/Bản sao của KSP02494-HDR-Edit.jpg',
-    text: 'Small groups. Clear rhythm.',
-  },
+const statValues = ['15+', '1K+', '12+'];
+const programImages = [
+  '/landscape/Bản sao của KSP02434-HDR-Edit.jpg',
+  '/landscape/Bản sao của KSP02459-HDR-Edit.jpg',
+  '/landscape/Bản sao của KSP02494-HDR-Edit.jpg',
 ];
 
 const gallery = [
@@ -51,17 +44,10 @@ const gallery = [
   { src: '/landscape/Bản sao của KSP02459-HDR-Edit.jpg', alt: 'International fitness club equipment in Da Nang' },
 ];
 
-const withTag = (duration, tag) => {
-  const plan = membershipPlans.find((item) => item.duration === duration);
+const withTag = (plans, key, tag) => {
+  const plan = plans.find((item) => item.key === key);
   return plan ? { ...plan, tag } : null;
 };
-
-const featuredMemberships = [
-  withTag('1 Day', 'Try it'),
-  withTag('1 Month', 'Starter'),
-  withTag('3 Months', 'Best value'),
-  withTag('12 Months', 'Top pick'),
-].filter(Boolean);
 
 const googleReviews = [
   {
@@ -78,10 +64,10 @@ const googleReviews = [
   },
 ];
 
-const contactLinks = [
-  { label: 'Facebook', href: 'https://www.facebook.com/viofitnessdanang/?locale=vi_VN', icon: ExternalLink },
-  { label: 'Call 0961119495', href: 'tel:0961119495', icon: Phone },
-  { label: 'Google Maps', href: 'https://maps.app.goo.gl/bMJE82942XTw4XA26', icon: MapPin },
+const contactHref = [
+  { href: 'https://www.facebook.com/viofitnessdanang/?locale=vi_VN', icon: ExternalLink },
+  { href: 'tel:0961119495', icon: Phone },
+  { href: 'https://maps.app.goo.gl/bMJE82942XTw4XA26', icon: MapPin },
 ];
 
 const wordVariants = {
@@ -126,6 +112,26 @@ const HomePage = () => {
   const galleryTrackRef = useRef(null);
   const gallerySectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
+  const { language, t } = useLanguage();
+  const plans = getMembershipPlans(language);
+  const featuredMemberships = [
+    withTag(plans, '1-day', t.home.membershipTags[0]),
+    withTag(plans, '1-month', t.home.membershipTags[1]),
+    withTag(plans, '3-months', t.home.membershipTags[2]),
+    withTag(plans, '12-months', t.home.membershipTags[3]),
+  ].filter(Boolean);
+  const programs = t.home.programs.map((program, index) => ({
+    ...program,
+    image: programImages[index],
+  }));
+  const stats = statValues.map((value, index) => ({
+    value,
+    label: t.home.stats[index],
+  }));
+  const contactLinks = contactHref.map((link, index) => ({
+    ...link,
+    label: t.home.contactLinks[index],
+  }));
 
   useGSAP(
     () => {
@@ -225,10 +231,10 @@ const HomePage = () => {
               <span>VIO FITNESS</span>
             </motion.div>
             <motion.span className="hero-badge" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}>
-              Premium Fitness Club. Đà Nẵng.
+              {t.home.heroBadge}
             </motion.span>
-            <h1 className="hero-title" aria-label="Train together. Belong together.">
-              {heroWords.map((word, index) => (
+            <h1 className="hero-title" aria-label={t.home.heroLabel}>
+              {t.home.heroWords.map((word, index) => (
                 <span className="hero-word-shell" key={`${word}-${index}`}>
                   <motion.span custom={index} variants={wordVariants} className="hero-word">
                     {word}
@@ -242,7 +248,7 @@ const HomePage = () => {
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.75, delay: 0.68, ease: [0.22, 1, 0.36, 1] }}
             >
-              Private-club energy. International training. Central Da Nang.
+              {t.home.heroDesc}
             </motion.p>
             <motion.div
               className="hero-actions"
@@ -251,23 +257,37 @@ const HomePage = () => {
               transition={{ duration: 0.75, delay: 0.82, ease: [0.22, 1, 0.36, 1] }}
             >
               <MagneticLink to="/contact" className="vio-btn vio-btn-primary">
-                <span>Đặt lịch tham quan</span>
+                <span>{t.home.book}</span>
                 <ArrowRight size={18} />
               </MagneticLink>
               <MagneticLink to="/services" className="vio-btn vio-btn-secondary">
-                <span>View membership</span>
+                <span>{t.home.viewMembership}</span>
               </MagneticLink>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
+      <div className="features-loop-container" style={{ padding: '3rem 0', background: 'var(--color-bg-main)', overflow: 'hidden', borderTop: '1px solid var(--color-hairline)', borderBottom: '1px solid var(--color-hairline)' }}>
+        <LogoLoop
+          logos={featureLogos}
+          speed={120}
+          direction="left"
+          logoHeight={32}
+          gap={60}
+          hoverSpeed={0}
+          scaleOnHover
+          fadeOut
+          fadeOutColor="#100700"
+        />
+      </div>
+
       <section className="story-section section">
         <div className="container story-grid">
           <div className="section-kicker" data-reveal>BRAND STORY</div>
           <div className="story-copy" data-reveal>
-            <h2>Nơi phong độ quốc tế bắt đầu.</h2>
-            <p>Không gian tập luyện như một private club. Ít ồn ào. Nhiều tiêu chuẩn.</p>
+            <h2>{t.home.storyTitle}</h2>
+            <p>{t.home.storyText}</p>
             <div className="inline-stats" aria-label="VIO FITNESS highlights">
               {stats.map((stat) => (
                 <span key={stat.label}>
@@ -283,8 +303,8 @@ const HomePage = () => {
         <div className="container">
           <div className="section-header-row" data-reveal>
             <span className="section-kicker">PROGRAMS</span>
-            <h2 className="section-title">Train with precision.</h2>
-            <p className="section-subtitle">PT. Strength. Group. HIIT.</p>
+            <h2 className="section-title">{t.home.programsTitle}</h2>
+            <p className="section-subtitle">{t.home.programsSubtitle}</p>
           </div>
           <div className="program-grid">
             {programs.map((program) => (
@@ -308,8 +328,8 @@ const HomePage = () => {
         <div className="container media-grid">
           <div className="media-copy" data-reveal>
             <span className="section-kicker">WHY VIO</span>
-            <h2 className="section-title">Clean space. Serious equipment.</h2>
-            <p>Dark floor. New machines. Sauna. Cafe. Everything has a reason.</p>
+            <h2 className="section-title">{t.home.whyTitle}</h2>
+            <p>{t.home.whyText}</p>
             <div className="location-note">
               <MapPin size={18} />
               <span>15 Trần Phú - 02 Nguyễn Du, Hải Châu.</span>
@@ -325,7 +345,7 @@ const HomePage = () => {
       <section className="gallery-section" ref={gallerySectionRef}>
         <div className="gallery-heading container" data-reveal>
           <span className="section-kicker">FACILITY GALLERY</span>
-          <h2 className="section-title">Walk the floor.</h2>
+          <h2 className="section-title">{t.home.galleryTitle}</h2>
         </div>
         <div className="gallery-track" ref={galleryTrackRef}>
           {gallery.map((item, index) => (
@@ -341,8 +361,8 @@ const HomePage = () => {
         <div className="container">
           <div className="section-header-row" data-reveal>
             <span className="section-kicker">MEMBERSHIP</span>
-            <h2 className="section-title">Featured packages.</h2>
-            <p className="section-subtitle">A few picks. Full list on Services.</p>
+            <h2 className="section-title">{t.home.membershipTitle}</h2>
+            <p className="section-subtitle">{t.home.membershipSubtitle}</p>
           </div>
 
           <div className="membership-board">
@@ -361,15 +381,15 @@ const HomePage = () => {
                   <small>{plan.currency}</small>
                 </div>
                 <p>{plan.note}</p>
-                <span className="membership-action">Talk to us <ArrowRight size={16} /></span>
+                <span className="membership-action">{t.home.talk} <ArrowRight size={16} /></span>
               </Link>
             ))}
           </div>
 
           <div className="membership-cta" data-reveal>
-            <p>Need the full list?</p>
+            <p>{t.home.membershipNeed}</p>
             <Link to="/services" className="vio-btn vio-btn-secondary">
-              View all packages <ArrowRight size={16} />
+              {t.home.membershipAll} <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -379,8 +399,8 @@ const HomePage = () => {
         <div className="container">
           <div className="section-header-row" data-reveal>
             <span className="section-kicker">GOOGLE MAPS REVIEWS</span>
-            <h2 className="section-title">What members notice.</h2>
-            <p className="section-subtitle">Clean. New. Welcoming.</p>
+            <h2 className="section-title">{t.home.reviewsTitle}</h2>
+            <p className="section-subtitle">{t.home.reviewsSubtitle}</p>
           </div>
           <div className="reviews-grid">
             {googleReviews.map((review) => (
@@ -397,7 +417,7 @@ const HomePage = () => {
             target="_blank"
             rel="noreferrer"
           >
-            View VIO FITNESS on Google Maps <ArrowRight size={16} />
+            {t.home.reviewLink} <ArrowRight size={16} />
           </a>
         </div>
       </section>
@@ -406,7 +426,7 @@ const HomePage = () => {
         <div className="container final-contact-grid">
           <div className="final-contact-copy" data-reveal>
             <span className="section-kicker">CONTACT</span>
-            <h2 className="section-title">Visit VIO.</h2>
+            <h2 className="section-title">{t.home.contactTitle}</h2>
             <p>15 Trần Phú - 02 Nguyễn Du, Hải Châu, Đà Nẵng</p>
             <div className="final-contact-links">
               {contactLinks.map(({ label, href, icon: Icon }) => (

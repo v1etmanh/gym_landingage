@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, MapPin, Phone, Mail } from 'lucide-react';
+import { useLanguage } from '../../i18n/useLanguage';
 import './Footer.css';
 
 const Footer = () => {
+  const { t } = useLanguage();
+
   return (
     <footer className="footer">
       <div className="container footer-container">
@@ -12,8 +15,7 @@ const Footer = () => {
             <img src="/expected_output/logo.png" alt="VIO FITNESS" className="footer-logo" />
           </Link>
           <p className="footer-desc">
-            Không gian tập luyện hiện đại mang tinh thần quốc tế tại trung tâm Đà Nẵng.
-            Kết nối cộng đồng thông qua sức khỏe và phong cách sống năng động.
+            {t.footer.description}
           </p>
           <div className="social-links">
             <a href="https://www.facebook.com/viofitnessdanang/?locale=vi_VN" className="social-link" target="_blank" rel="noreferrer">
@@ -26,17 +28,16 @@ const Footer = () => {
         </div>
 
         <div className="footer-links">
-          <h4 className="footer-title">Khám Phá</h4>
+          <h4 className="footer-title">{t.footer.explore}</h4>
           <ul>
-            <li><Link to="/about">Về Chúng Tôi</Link></li>
-            <li><Link to="/services">Dịch Vụ & Giá</Link></li>
-            <li><Link to="/knowledge">Kiến Thức Tập Luyện</Link></li>
-            <li><Link to="/contact">Liên Hệ</Link></li>
+            {t.nav.links.slice(1).map((link) => (
+              <li key={link.to}><Link to={link.to}>{link.name}</Link></li>
+            ))}
           </ul>
         </div>
 
         <div className="footer-contact">
-          <h4 className="footer-title">Liên Hệ</h4>
+          <h4 className="footer-title">{t.footer.contact}</h4>
           <ul>
             <li>
               <MapPin size={18} className="contact-icon" />
@@ -55,7 +56,7 @@ const Footer = () => {
       </div>
       <div className="footer-bottom">
         <div className="container">
-          <p>&copy; {new Date().getFullYear()} VIO FITNESS. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} VIO FITNESS. {t.footer.rights}</p>
         </div>
       </div>
     </footer>

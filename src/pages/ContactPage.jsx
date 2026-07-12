@@ -1,8 +1,11 @@
 import React from 'react';
 import { Send, MapPin, Phone, Mail, Clock } from 'lucide-react';
+import { useLanguage } from '../i18n/useLanguage';
 import './ContactPage.css';
 
 const ContactPage = () => {
+  const { t } = useLanguage();
+
   return (
     <div className="contact-page">
       {/* Page Header */}
@@ -12,8 +15,8 @@ const ContactPage = () => {
           <div className="page-header-overlay"></div>
         </div>
         <div className="container page-header-content">
-          <h1>Liên Hệ</h1>
-          <p>Kết nối với VIO FITNESS — Chúng tôi luôn sẵn sàng hỗ trợ bạn</p>
+          <h1>{t.contact.title}</h1>
+          <p>{t.contact.subtitle}</p>
         </div>
       </section>
 
@@ -22,17 +25,16 @@ const ContactPage = () => {
         <div className="container contact-grid">
           {/* Contact Info */}
           <div className="contact-info-side">
-            <h2 className="section-title">Thông Tin Liên Hệ</h2>
+            <h2 className="section-title">{t.contact.infoTitle}</h2>
             <p className="contact-intro">
-              Bạn có câu hỏi hoặc muốn tư vấn về các gói tập? Hãy để lại thông tin,
-              đội ngũ VIO sẽ liên hệ với bạn trong thời gian sớm nhất.
+              {t.contact.intro}
             </p>
 
             <div className="info-boxes">
               <div className="info-box">
                 <MapPin size={24} className="info-icon" />
                 <div>
-                  <h4>Địa Chỉ</h4>
+                  <h4>{t.contact.address}</h4>
                   <p>15 Trần Phú - 02 Nguyễn Du, Hải Châu, Đà Nẵng</p>
                 </div>
               </div>
@@ -56,8 +58,8 @@ const ContactPage = () => {
               <div className="info-box">
                 <Clock size={24} className="info-icon" />
                 <div>
-                  <h4>Giờ Hoạt Động</h4>
-                  <p>05:30 — 22:00 (Thứ 2 — Chủ Nhật)</p>
+                  <h4>{t.contact.hours}</h4>
+                  <p>{t.contact.hoursValue}</p>
                 </div>
               </div>
             </div>
@@ -66,36 +68,35 @@ const ContactPage = () => {
           {/* Contact Form */}
           <div className="contact-form-side">
             <form className="contact-form glass-panel" onSubmit={(e) => e.preventDefault()}>
-              <h3 className="form-title">Gửi Thông Tin Tư Vấn</h3>
+              <h3 className="form-title">{t.contact.formTitle}</h3>
               <div className="form-row">
                 <div className="form-group">
-                  <label>Họ và Tên</label>
-                  <input type="text" placeholder="Nhập họ và tên..." />
+                  <label>{t.contact.fullName}</label>
+                  <input type="text" placeholder={t.contact.fullNamePlaceholder} />
                 </div>
                 <div className="form-group">
-                  <label>Số Điện Thoại</label>
-                  <input type="tel" placeholder="Nhập số điện thoại..." />
+                  <label>{t.contact.phone}</label>
+                  <input type="tel" placeholder={t.contact.phonePlaceholder} />
                 </div>
               </div>
               <div className="form-group">
-                <label>Email (Không bắt buộc)</label>
-                <input type="email" placeholder="Nhập email..." />
+                <label>{t.contact.email}</label>
+                <input type="email" placeholder={t.contact.emailPlaceholder} />
               </div>
               <div className="form-group">
-                <label>Mục Tiêu Tập Luyện</label>
+                <label>{t.contact.goal}</label>
                 <select>
-                  <option>Giảm mỡ, tăng cơ</option>
-                  <option>Cải thiện sức khỏe</option>
-                  <option>Tập luyện thi đấu</option>
-                  <option>Khác</option>
+                  {t.contact.options.map((option) => (
+                    <option key={option}>{option}</option>
+                  ))}
                 </select>
               </div>
               <div className="form-group">
-                <label>Nội Dung</label>
-                <textarea rows="4" placeholder="Bạn cần tư vấn thêm về vấn đề gì?"></textarea>
+                <label>{t.contact.message}</label>
+                <textarea rows="4" placeholder={t.contact.messagePlaceholder}></textarea>
               </div>
               <button type="submit" className="vio-btn vio-btn-primary full-width">
-                <span>Gửi Thông Tin</span>
+                <span>{t.contact.submit}</span>
                 <Send size={18} />
               </button>
             </form>
@@ -106,7 +107,7 @@ const ContactPage = () => {
       {/* Map Section */}
       <section className="map-section">
         <div className="container">
-          <h2 className="section-title text-center">Vị Trí Phòng Tập</h2>
+          <h2 className="section-title text-center">{t.contact.mapTitle}</h2>
           <p className="section-subtitle text-center">15 Trần Phú - 02 Nguyễn Du, Hải Châu, Đà Nẵng</p>
           <div className="map-embed">
             <iframe
@@ -121,7 +122,7 @@ const ContactPage = () => {
             />
           </div>
           <a className="map-directions-link" href="https://maps.app.goo.gl/bMJE82942XTw4XA26" target="_blank" rel="noreferrer">
-            Mở chỉ đường Google Maps
+            {t.contact.directions}
           </a>
         </div>
       </section>

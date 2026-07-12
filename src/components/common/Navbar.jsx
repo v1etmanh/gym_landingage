@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { useLanguage } from '../../i18n/useLanguage';
 import './Navbar.css';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,13 +22,21 @@ const Navbar = () => {
     setMobileMenuOpen(false);
   }, [location]);
 
-  const navLinks = [
-    { name: 'Trang Chủ', to: '/' },
-    { name: 'Về Chúng Tôi', to: '/about' },
-    { name: 'Dịch Vụ & Giá', to: '/services' },
-    { name: 'Kiến Thức', to: '/knowledge' },
-    { name: 'Liên Hệ', to: '/contact' },
-  ];
+  const LanguageToggle = ({ className = '' }) => (
+    <div className={`language-toggle ${className}`} aria-label="Language selector">
+      {['en', 'vi'].map((code) => (
+        <button
+          type="button"
+          key={code}
+          className={language === code ? 'active' : ''}
+          onClick={() => setLanguage(code)}
+          aria-pressed={language === code}
+        >
+          {code === 'en' ? 'EN' : 'VN'}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
@@ -36,7 +46,7 @@ const Navbar = () => {
         </Link>
 
         <div className={`nav-links ${mobileMenuOpen ? 'active' : ''}`}>
-          {navLinks.map((link) => (
+          {t.nav.links.map((link) => (
             <Link
               key={link.name}
               to={link.to}
@@ -45,13 +55,17 @@ const Navbar = () => {
               {link.name}
             </Link>
           ))}
+          <LanguageToggle className="mobile-language-toggle" />
           <div className="mobile-cta">
-            <Link to="/contact" className="vio-btn vio-btn-primary">Đặt lịch tham quan</Link>
+            <Link to="/contact" className="vio-btn vio-btn-primary">{t.nav.cta}</Link>
           </div>
         </div>
 
-        <div className="desktop-cta">
-          <Link to="/contact" className="vio-btn vio-btn-primary">Đặt lịch tham quan</Link>
+        <div className="navbar-actions">
+          <LanguageToggle className="desktop-language-toggle" />
+          <div className="desktop-cta">
+            <Link to="/contact" className="vio-btn vio-btn-primary">{t.nav.cta}</Link>
+          </div>
         </div>
 
         <button
