@@ -78,14 +78,15 @@ const HomePage = () => {
 
   return (
     <div className="home-page" ref={rootRef}>
-      <svg className="gold-thread" viewBox="0 0 100 720" preserveAspectRatio="none" aria-hidden="true">
-        <path
-          ref={threadPathRef}
-          d="M50 4 C18 72 82 112 51 178 C21 242 76 282 50 348 C18 428 81 462 52 536 C34 584 40 642 68 716"
-        />
-      </svg>
-
       <HeroSection t={t} shouldReduceMotion={shouldReduceMotion} />
+
+      <div className="page-content" style={{ position: 'relative' }}>
+        <svg className="gold-thread" viewBox="0 0 100 720" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            ref={threadPathRef}
+            d="M50 4 C18 72 82 112 51 178 C21 242 76 282 50 348 C18 428 81 462 52 536 C34 584 40 642 68 716"
+          />
+        </svg>
 
       <div className="features-loop-container" style={{ padding: '3rem 0', background: 'var(--color-bg-main)', overflow: 'hidden', borderTop: '1px solid var(--color-hairline)', borderBottom: '1px solid var(--color-hairline)' }}>
         <LogoLoop
@@ -108,6 +109,7 @@ const HomePage = () => {
       <MembershipSection t={t} language={language} />
       <ReviewsSection t={t} />
       <ContactSection t={t} />
+      </div>
     </div>
   );
 };
