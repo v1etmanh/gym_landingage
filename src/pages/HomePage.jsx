@@ -88,17 +88,16 @@ const HomePage = () => {
           />
         </svg>
 
-      <div className="features-loop-container" style={{ padding: '3rem 0', background: 'var(--color-bg-main)', overflow: 'hidden', borderTop: '1px solid var(--color-hairline)', borderBottom: '1px solid var(--color-hairline)' }}>
+      <div className="features-loop-container" style={{ padding: '1.25rem 0', background: 'var(--color-bg-main)', overflow: 'hidden', borderTop: '1px solid var(--color-hairline)', borderBottom: '1px solid var(--color-hairline)' }}>
         <LogoLoop
           logos={featureLogos}
-          speed={120}
+          speed={60}
           direction="left"
-          logoHeight={32}
+          logoHeight={24}
           gap={60}
           hoverSpeed={0}
           scaleOnHover
           fadeOut
-          fadeOutColor="#100700"
         />
       </div>
 

@@ -1,9 +1,9 @@
 .logoloop {
   position: relative;
+  overflow: hidden;
 
-  --logoloop-gap: 32px;
-  --logoloop-logoHeight: 28px;
-  --logoloop-fadeColorAuto: #ffffff;
+  --logoloop-gap: 3rem;
+  --logoloop-logoHeight: 32px;
 }
 
 .logoloop--vertical {
@@ -12,14 +12,8 @@
 }
 
 .logoloop--scale-hover {
-  padding-top: calc(var(--logoloop-logoHeight) * 0.1);
-  padding-bottom: calc(var(--logoloop-logoHeight) * 0.1);
-}
-
-@media (prefers-color-scheme: dark) {
-  .logoloop {
-    --logoloop-fadeColorAuto: #0b0b0b;
-  }
+  padding-top: calc(var(--logoloop-logoHeight) * 0.2);
+  padding-bottom: calc(var(--logoloop-logoHeight) * 0.2);
 }
 
 .logoloop__track {
@@ -49,7 +43,9 @@
 .logoloop__item {
   flex: 0 0 auto;
   margin-right: var(--logoloop-gap);
-  font-size: var(--logoloop-logoHeight);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
 }
 
@@ -70,17 +66,18 @@
 .logoloop__node {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem; /* Added gap between icon and title */
+  gap: 0.5rem;
 }
 
 .logoloop__title {
-  font-size: 0.8em;
+  font-size: 0.85em;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-color, inherit);
 }
 
+/* Premium Ethereal Effects */
 .logoloop__item img {
   height: var(--logoloop-logoHeight);
   width: auto;
@@ -88,22 +85,34 @@
   object-fit: contain;
   image-rendering: -webkit-optimize-contrast;
   -webkit-user-drag: none;
-  pointer-events: none;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.logoloop--scale-hover .logoloop__item {
-  overflow: visible;
+.logoloop__item img,
+.logoloop__node {
+  pointer-events: auto; /* Ensure items can be hovered */
+  
+  /* Ethereal baseline */
+  opacity: 0.6;
+  filter: grayscale(100%);
+  transform: scale(1);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter, transform;
 }
 
-.logoloop--scale-hover .logoloop__item:hover img,
-.logoloop--scale-hover .logoloop__item:hover .logoloop__node {
-  transform: scale(1.2);
-  transform-origin: center center;
+/* When interacting with the loop, dim non-hovered elements */
+.logoloop:hover .logoloop__item img,
+.logoloop:hover .logoloop__node {
+  opacity: 0.25;
+  filter: grayscale(100%) blur(2px);
 }
 
-.logoloop--scale-hover .logoloop__node {
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* Emphasize hovered element */
+.logoloop .logoloop__item:hover img,
+.logoloop .logoloop__item:hover .logoloop__node {
+  opacity: 1;
+  filter: grayscale(0%) blur(0px);
+  transform: scale(1.1);
+  cursor: pointer;
 }
 
 .logoloop__link {
@@ -111,11 +120,6 @@
   align-items: center;
   text-decoration: none;
   border-radius: 4px;
-  transition: opacity 0.2s ease;
-}
-
-.logoloop__link:hover {
-  opacity: 0.8;
 }
 
 .logoloop__link:focus-visible {
@@ -123,60 +127,38 @@
   outline-offset: 2px;
 }
 
-.logoloop--fade::before,
-.logoloop--fade::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: clamp(24px, 8%, 120px);
-  pointer-events: none;
-  z-index: 10;
-}
-
-.logoloop--fade::before {
-  left: 0;
-  background: linear-gradient(
+/* Modern mask-image for transparent edges (No solid color ::before/::after needed) */
+.logoloop--fade {
+  -webkit-mask-image: linear-gradient(
     to right,
-    var(--logoloop-fadeColor, var(--logoloop-fadeColorAuto)) 0%,
-    rgba(0, 0, 0, 0) 100%
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
   );
 }
 
-.logoloop--fade::after {
-  right: 0;
-  background: linear-gradient(
-    to left,
-    var(--logoloop-fadeColor, var(--logoloop-fadeColorAuto)) 0%,
-    rgba(0, 0, 0, 0) 100%
-  );
-}
-
-.logoloop--vertical.logoloop--fade::before,
-.logoloop--vertical.logoloop--fade::after {
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: clamp(24px, 8%, 120px);
-}
-
-.logoloop--vertical.logoloop--fade::before {
-  top: 0;
-  bottom: auto;
-  background: linear-gradient(
+.logoloop--vertical.logoloop--fade {
+  -webkit-mask-image: linear-gradient(
     to bottom,
-    var(--logoloop-fadeColor, var(--logoloop-fadeColorAuto)) 0%,
-    rgba(0, 0, 0, 0) 100%
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
   );
-}
-
-.logoloop--vertical.logoloop--fade::after {
-  bottom: 0;
-  top: auto;
-  background: linear-gradient(
-    to top,
-    var(--logoloop-fadeColor, var(--logoloop-fadeColorAuto)) 0%,
-    rgba(0, 0, 0, 0) 100%
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
   );
 }
 
